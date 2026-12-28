@@ -1,0 +1,43 @@
+{
+  "eos_id": "eos9x3z",
+  "slug": "gram-negative-permeability-proxy",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "extracted",
+  "caveat": "Labels are antibacterial activity, not measured permeability: a 0 is active on S. aureus but not on E. coli. The authors' 286 test rows are not training data, but 199 of them repeat a training molecule, so their test AUC of 0.98 is inflated.",
+  "licence_note": "Gurvic and colleagues curated the table and released it with a CC BY 4.0 article. The measurements come from the CDD public database and CO-ADD, for which no licence was found. The authors' data file name (co_add_spark_class_train_test.csv) suggests that the CDD part comes from SPARK; the paper does not say so.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "train_split",
+  "n_trained": 1298,
+  "data_match": "exact",
+  "endpoints": [
+    {
+      "name": "gn_activity",
+      "status": "extracted",
+      "file": "data/gn_activity.csv",
+      "n_rows": 1298,
+      "n_positives": 642,
+      "label_type": "binarised",
+      "label_rule": "1: S. aureus pMIC >= 5 and E. coli pMIC >= 5; 0: S. aureus pMIC >= 5 and E. coli pMIC < 5 (pMIC 5 is an MIC of 10 uM)",
+      "cut_chosen_by": "authors",
+      "n_excluded": 0,
+      "n_dropped": 0,
+      "n_unparseable_smiles": 0,
+      "source": "https://pmc-oa-opendata.s3.amazonaws.com/PMC9059115.1/jm1c01984_si_002.csv",
+      "source_key": "columns SMILES and Class; the 1,298 training rows of seed 2 among the first 1,623 data rows",
+      "dataset_url": "https://doi.org/10.1021/acs.jmedchem.1c01984",
+      "data_license": "CC-BY-4.0 AND NOASSERTION",
+      "data_license_source": "https://doi.org/10.1021/acs.jmedchem.1c01984",
+      "data_license_basis": "paper-license",
+      "confidence": "high",
+      "evidence": "The 5 checkpoints are identical to those in Supporting Information jm1c01984_si_001.zip and store train_data_size 1298 and seed 2. verbose.log in the zip gives 1,623 molecules split 1,298/162/163. The rebuilt split reproduces the logged validation and test AUC of fold 2 within 0.003. Paper (Table 1, Data Curation) for the cut.",
+      "note": "The model averages 5 networks, all trained on the same rows: the authors ran 5-fold cross-validation with random 80/10/10 splits and released only the third fold (seed 2). The split is chemprop's random split (Random(2)) of the first 1,623 rows of the published table; rows are kept in the published order. Not training data: 162 validation rows, used to pick the best epoch; 163 test rows of the same split; and the last 286 rows (1,624 to 1,909), marked '# test set below' and held out by the authors (the paper says n = 283), of which 199 repeat a training molecule. 15 training rows repeat an earlier SMILES; one of these molecules appears with both labels. 48 rows are salts or mixtures, kept as published. One input of the networks is 200 RDKit descriptors, scaled with curves that the descriptastorus package fitted on 100,000 compounds of the Novartis internal catalogue (Yang et al. 2019), which are not public."
+    }
+  ],
+  "migration": {
+    "from": "October 2026 collection record (README, manifest.csv and coverage.csv)",
+    "collected": "October 2026",
+    "converted": "2026-12-28"
+  }
+}
